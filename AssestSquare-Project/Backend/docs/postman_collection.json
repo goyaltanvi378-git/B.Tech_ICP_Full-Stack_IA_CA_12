@@ -1,0 +1,1334 @@
+{
+  "info": {
+    "name": "PS12 Fractional Real Estate API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api/v1"
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "brokerToken",
+      "value": ""
+    },
+    {
+      "key": "investorToken",
+      "value": ""
+    },
+    {
+      "key": "propertyId",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "orderId",
+      "value": ""
+    },
+    {
+      "key": "paymentId",
+      "value": ""
+    },
+    {
+      "key": "signature",
+      "value": ""
+    },
+    {
+      "key": "withdrawalId",
+      "value": ""
+    },
+    {
+      "key": "enquiryId",
+      "value": ""
+    },
+    {
+      "key": "notificationId",
+      "value": ""
+    },
+    {
+      "key": "listingId",
+      "value": ""
+    },
+    {
+      "key": "resetToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.data && body.data.accessToken) {",
+                  "  pm.collectionVariables.set(body.data.user.role.toLowerCase() + 'Token', body.data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@demo.com\",\n  \"password\": \"Admin@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login broker",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.data && body.data.accessToken) {",
+                  "  pm.collectionVariables.set(body.data.user.role.toLowerCase() + 'Token', body.data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"broker@demo.com\",\n  \"password\": \"Broker@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login investor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.data && body.data.accessToken) {",
+                  "  pm.collectionVariables.set(body.data.user.role.toLowerCase() + 'Token', body.data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"investor@demo.com\",\n  \"password\": \"Investor@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/register",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"New User\",\n  \"email\": \"new@demo.com\",\n  \"phone\": \"9000000000\",\n  \"password\": \"Investor@123\",\n  \"role\": \"INVESTOR\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Refresh",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/refresh",
+            "header": []
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/logout",
+            "header": []
+          }
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/auth/me",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Update profile",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/auth/me",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aman Sharma\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Change password",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/change-password",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"Investor@123\",\n  \"newPassword\": \"Investor@456\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Forgot password",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/forgot-password",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"investor@demo.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Reset password",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/reset-password/{{resetToken}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"password\": \"Investor@123\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health",
+            "header": []
+          }
+        },
+        {
+          "name": "Platform stats",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/public/stats",
+            "header": []
+          }
+        },
+        {
+          "name": "Marketplace",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/properties?page=1&limit=12&sort=-createdAt",
+            "header": []
+          }
+        },
+        {
+          "name": "Property detail",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/properties/{{propertyId}}",
+            "header": []
+          }
+        },
+        {
+          "name": "Return calculator",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/properties/{{propertyId}}/calculator?amount=20000000&years=3",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Properties",
+      "item": [
+        {
+          "name": "Create draft",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/properties",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{brokerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"2BHK, Sector 150\",\n  \"description\": \"Sample listing\",\n  \"type\": \"APARTMENT\",\n  \"address\": \"Sector 150\",\n  \"city\": \"Noida\",\n  \"state\": \"Uttar Pradesh\",\n  \"pincode\": \"201301\",\n  \"geo\": {\n    \"lat\": 28.44,\n    \"lng\": 77.47\n  },\n  \"areaSqft\": 1200,\n  \"images\": [\n    {\n      \"url\": \"https://picsum.photos/seed/p1/800/600\"\n    },\n    {\n      \"url\": \"https://picsum.photos/seed/p2/800/600\"\n    },\n    {\n      \"url\": \"https://picsum.photos/seed/p3/800/600\"\n    }\n  ],\n  \"documents\": [\n    {\n      \"url\": \"https://example.com/deed.pdf\",\n      \"name\": \"Deed\"\n    }\n  ],\n  \"valuation\": 1000000000,\n  \"totalUnits\": 1000,\n  \"minUnits\": 1,\n  \"expectedAppreciationPct\": 12,\n  \"rentalYieldPct\": 3,\n  \"holdingPeriodMonths\": 36\n}"
+            }
+          }
+        },
+        {
+          "name": "Update",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/properties/{{propertyId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{brokerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Updated\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/properties/{{propertyId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{brokerToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Submit",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/properties/{{propertyId}}/submit",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{brokerToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Approve",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/properties/{{propertyId}}/approve",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Reject",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/properties/{{propertyId}}/reject",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Documents unclear\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Move to HOLDING",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/properties/{{propertyId}}/status",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"HOLDING\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Cancel with refunds",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/properties/{{propertyId}}/status",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"CANCELLED\",\n  \"reason\": \"Not funded\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Payout preview",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/properties/{{propertyId}}/payout-preview?salePrice=1400000000",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Sell",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/properties/{{propertyId}}/sell",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"salePrice\": 1400000000\n}"
+            }
+          }
+        },
+        {
+          "name": "Payout record",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/properties/{{propertyId}}/payout",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Distribute rent",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/properties/{{propertyId}}/rent",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 2500000,\n  \"month\": \"2026-12\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Rent history",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/properties/{{propertyId}}/rent",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Investors of property",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/properties/{{propertyId}}/investors",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Broker",
+      "item": [
+        {
+          "name": "Dashboard",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/broker/dashboard",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{brokerToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "My properties",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/broker/properties",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{brokerToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Property analytics",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/broker/properties/{{propertyId}}/analytics",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{brokerToken}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Investor",
+      "item": [
+        {
+          "name": "Preview investment",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/investments/preview",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propertyId\": \"{{propertyId}}\",\n  \"units\": 20\n}"
+            }
+          }
+        },
+        {
+          "name": "Invest",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/investments",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propertyId\": \"{{propertyId}}\",\n  \"units\": 20\n}"
+            }
+          }
+        },
+        {
+          "name": "My investments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/investments/me",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Investments by property",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/investments/property/{{propertyId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Portfolio summary",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/portfolio/summary",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Holdings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/portfolio/holdings",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Holding detail",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/portfolio/holdings/{{propertyId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "My payouts",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/payouts/me",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "All payouts",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/payouts",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Submit KYC",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/kyc",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"docs\": [\n    {\n      \"url\": \"https://example.com/dummy-id.pdf\",\n      \"name\": \"Dummy ID\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "My KYC",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/kyc/me",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wallet",
+      "item": [
+        {
+          "name": "Wallet",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/wallet",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Top-up order",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/wallet/topup/order",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 50000000\n}"
+            }
+          }
+        },
+        {
+          "name": "Mock pay (mock mode only)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/wallet/topup/mock-pay",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{orderId}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Verify top-up",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/wallet/topup/verify",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{orderId}}\",\n  \"paymentId\": \"{{paymentId}}\",\n  \"signature\": \"{{signature}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Withdraw",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/wallet/withdraw",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 100000,\n  \"bankDetails\": {\n    \"accountName\": \"Demo User\",\n    \"accountNumber\": \"123456789\",\n    \"ifsc\": \"DEMO0123456\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "My withdrawals",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/wallet/withdrawals",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Transactions",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/transactions?type=TOPUP",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Engagement",
+      "item": [
+        {
+          "name": "New enquiry",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/enquiries",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propertyId\": \"{{propertyId}}\",\n  \"message\": \"Is rent paid monthly?\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Enquiries",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/enquiries",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Enquiry thread",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/enquiries/{{enquiryId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Reply",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/enquiries/{{enquiryId}}/reply",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{brokerToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Yes.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Close enquiry",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/enquiries/{{enquiryId}}/close",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Notifications",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/notifications",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Mark read",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/notifications/{{notificationId}}/read",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Mark all read",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/notifications/read-all",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Upload files (form-data: files)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/uploads",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{brokerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Secondary market",
+      "item": [
+        {
+          "name": "Open listings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/market/listings",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "My listings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/market/listings/mine",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "List units",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/market/listings",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propertyId\": \"{{propertyId}}\",\n  \"units\": 5,\n  \"pricePerUnit\": 1100000\n}"
+            }
+          }
+        },
+        {
+          "name": "Cancel listing",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/market/listings/{{listingId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Buy listing",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/market/listings/{{listingId}}/buy",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{investorToken}}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Stats",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/stats",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "All properties",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/properties?status=PENDING_APPROVAL",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Users",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/users?role=BROKER",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "User detail",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/users/{{userId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Update user",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/admin/users/{{userId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"brokerApproved\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "KYC queue",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/kyc?status=PENDING",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Decide KYC",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/admin/kyc/{{userId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"approve\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Withdrawals",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/withdrawals?status=PENDING",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Decide withdrawal",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/admin/withdrawals/{{withdrawalId}}",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"approve\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Settings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/settings",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Update settings",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/admin/settings",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"platformFeePct\": 2,\n  \"brokerCommissionPct\": 1,\n  \"maxOwnershipPct\": 49\n}"
+            }
+          }
+        },
+        {
+          "name": "Audit logs",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/admin/audit-logs",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
