@@ -1,58 +1,27 @@
-# 🏡 Fractional Real Estate Investment Portal
+Update the existing `README.md` file for my project: **Fractional Real Estate Investment Portal**.
 
-### One Property. Multiple Owners. Smarter Investments.
+Use the project description and content I provided as the foundation.
 
-A modern web-based Fractional Real Estate Investment Portal that enables individuals to invest in premium real estate properties through fractional ownership. Instead of purchasing an entire property, investors can own a portion of it, track their investments, monitor returns, and receive payouts when a property is sold.
+Requirements:
+1. Add a professional project title and tagline:
+   - Fractional Real Estate Investment Portal
+   - One Property. Multiple Owners. Smarter Investments.
+2. Include the project overview and objectives.
+3. Add a table of contents with working Markdown anchor links.
+4. Document key features and the three user roles: Admin, Broker, and Investor.
+5. Explain the system architecture and application workflow.
+6. Document the technology stack and database architecture.
+7. Include security features, project structure, installation instructions, and environment variables.
+8. Add API modules, screenshots, future enhancements, and team members sections.
+9. Use clean Markdown formatting, tables, code blocks, and concise professional language.
+10. Correct malformed Markdown syntax and formatting.
 
-The platform connects **Admins, Brokers, and Investors** through a secure and transparent investment ecosystem.
-
----
-
-## 📌 Table of Contents
-
-- [Project Overview](#-project-overview)
-- [Objectives](#-objectives)
-- [Key Features](#-key-features)
-- [User Roles](#-user-roles)
-- [System Architecture](#-system-architecture)
-- [Technology Stack](#-technology-stack)
-- [Application Workflow](#-application-workflow)
-- [Database Architecture](#-database-architecture)
-- [Security Features](#-security-features)
-- [Project Structure](#-project-structure)
-- [Installation & Setup](#-installation--setup)
-- [Environment Variables](#-environment-variables)
-- [API Modules](#-api-modules)
-- [Screenshots](#-screenshots)
-- [Future Enhancements](#-future-enhancements)
-- [Team Members](#-team-members)
-
----
-
-## 🌟 Project Overview
-
-Traditional real estate investment requires significant capital, making property ownership difficult for many individuals.
-
-Our platform solves this problem through **Fractional Ownership**, where a property is divided into smaller investment units that multiple investors can purchase.
-
-For example:
-
-- Total Property Value: ₹1 Crore
-- Total Units: 1,000
-- Price Per Unit: ₹10,000
-- Investor Investment: ₹2,00,000
-- Investor Ownership: 2%
-
-When the property is sold, the investor receives their proportional share of the distributable sale proceeds.
-
-The platform manages the complete property lifecycle, from property listing and investment collection to property sale and investor payouts.
-
----
-
-## 🎯 Objectives
-
-- Make real estate investment more accessible.
-- Enable multiple investors to own fractional property shares.
-- Provide transparent investment and ownership tracking.
-- Automate investment calculations and payout distribution.
-- Maintain secure financial
+IMPORTANT:
+- First inspect the existing project files to identify the actual technologies, folder structure, APIs, and implemented features.
+- Do not claim that a feature is implemented if it does not exist in the code.
+- Do not invent API endpoints, environment variables, team member names, or credentials.
+- Use placeholders where information is not available.
+- Clearly distinguish implemented features from planned features.
+- Preserve all existing project code. Only update `README.md`.
+- Do not modify application files.
+- Save the final content directly into `README.md`.
